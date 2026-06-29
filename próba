@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dostęp do albumu</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#f2f5f9;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+.box{
+    background:#fff;
+    padding:35px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+    text-align:center;
+    width:320px;
+}
+
+h2{
+    margin-top:0;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+    box-sizing:border-box;
+}
+
+button{
+    margin-top:15px;
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#1a73e8;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#155fc1;
+}
+
+#error{
+    color:red;
+    margin-top:15px;
+    display:none;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+<h2>🔒 Dostęp do albumu</h2>
+
+<p>Wpisz hasło, aby otworzyć album.</p>
+
+<input
+type="password"
+id="password"
+placeholder="Hasło"
+onkeypress="if(event.key==='Enter')checkPassword()">
+
+<button onclick="checkPassword()">Otwórz album</button>
+
+<p id="error">Nieprawidłowe hasło.</p>
+
+</div>
+
+<script>
+
+const PASSWORD = "dezy123";
+
+const LINK = "https://photos.google.com/share/AF1QipNd4KYuRwbuLdWbliU1BUsE9ksQEb44ggeDtGvRi6DKg3o9RCQbMC19SEfqB4kecw?key=bnNEVk1BOEs2cGJTQmwyMWIyd2xzT2lvbEFMWlV3";
+
+function checkPassword(){
+
+    const pass = document.getElementById("password").value;
+
+    if(pass === PASSWORD){
+
+        window.location.href = LINK;
+
+    }else{
+
+        document.getElementById("error").style.display="block";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
